@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Subsistema VI | Auditoría y Monitoreo de Personas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d0d0d; /* Fondo oscuro minimalista a juego con el sistema */
+    color:#eadac0; /* Texto crema suave elegante */
+    overflow-x:hidden;
+}
+
+/* HERO */
+
+.hero{
+    width:100%;
+    padding:140px 8% 90px;
+    background:
+    linear-gradient(rgba(13, 13, 13, 0.8), rgba(13, 13, 13, 0.85)),
+    url('download.jpg');
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:65px;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero span{
+    color:#c32105; /* Rojo italiano premium */
+}
+
+.hero p{
+    max-width:850px;
+    color:#cbd5e1;
+    line-height:2;
+    font-size:18px;
+}
+
+/* BOTON REGRESAR */
+
+.back-btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:16px 32px;
+    background:#eadac0; /* Botón crema minimalista */
+    color:#0d0d0d;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+    transition:.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.back-btn:hover{
+    background:#c32105; /* Cambia a rojo en hover */
+    color: white;
+    transform:translateY(-5px);
+}
+
+/* CONTAINER */
+
+.container{
+    width:100%;
+    padding:100px 8%;
+}
+
+/* QUESTION BOX */
+
+.question-box{
+    background:#161616; /* Fondo carbón elegante */
+    padding:40px;
+    border-radius:30px;
+    border-left:8px solid #c32105; /* Detalle lateral en rojo */
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    margin-bottom:80px;
+}
+
+.question-box h2{
+    font-size:35px;
+    margin-bottom:15px;
+    color: white;
+}
+
+.question-box p{
+    font-size:20px;
+    color:#eadac0;
+}
+
+/* SECTION */
+
+.section{
+    margin-bottom:90px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:50px;
+}
+
+.line{
+    width:70px;
+    height:4px;
+    background:#c32105; /* Línea de acento roja */
+    border-radius:20px;
+}
+
+.section-title h3{
+    font-size:42px;
+    color: white;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+/* CARDS */
+
+.card{
+    background:#161616; /* Tarjetas oscuras integradas */
+    padding:40px;
+    border-radius:35px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(234, 218, 192, 0.05);
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+    transition:.4s;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:rgba(195, 33, 5, 0.04); /* Sutil aura roja */
+    border-radius:50%;
+    top:-120px;
+    right:-120px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border:1px solid #c32105; /* Brillo rojo al hacer hover */
+    box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+.card h4{
+    font-size:26px;
+    margin-bottom:25px;
+    position:relative;
+    z-index:2;
+    color: white;
+}
+
+.card ul{
+    padding-left:20px;
+    position:relative;
+    z-index:2;
+}
+
+.card ul li{
+    margin-bottom:18px;
+    line-height:1.9;
+    color: #cbd5e1;
+}
+
+/* LINKS */
+
+.doc-link{
+    text-decoration:none;
+    color:#b3b3b3;
+    transition:.35s;
+    display:inline-block;
+    position:relative;
+    font-weight:500;
+}
+
+.doc-link::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#c32105; /* Subrayado interactivo rojo */
+    left:0;
+    bottom:-4px;
+    transition:.35s;
+}
+
+.doc-link:hover{
+    color:#c32105;
+    transform:translateX(8px);
+}
+
+.doc-link:hover::after{
+    width:100%;
+}
+
+/* BUTTON */
+
+.download-btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 30px;
+    background:#eadac0; /* Botón crema */
+    color:#0d0d0d;
+    text-decoration:none;
+    border-radius:50px;
+    transition:.3s;
+    font-weight: 600;
+    position:relative;
+    z-index:2;
+}
+
+.download-btn:hover{
+    background:#c32105;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* POLICY BOX */
+
+.policy-box{
+    background:#161616;
+    color:#eadac0;
+    padding:50px;
+    border-radius:35px;
+    border:1px solid rgba(234, 218, 192, 0.05);
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.policy-box ul{
+    padding-left:20px;
+}
+
+.policy-box ul li{
+    margin-bottom:22px;
+    line-height:2;
+    color:#cbd5e1;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    padding:70px 8%;
+    text-align:center;
+    color:white;
+    border-top:1px solid rgba(234, 218, 192, 0.05);
+}
+
+footer h2{
+    color:#eadac0;
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#666;
+    line-height:2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:45px;
+}
+
+.section-title h3{
+    font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<h1>
+Subsistema VI <span>Auditoría / Monitoreo de Personas</span>
+</h1>
+
+<p>
+Sistema enfocado en el control, seguimiento y análisis estratégico de la información del talento humano dentro de la organización.
+</p>
+
+<a href="index.html" class="back-btn">
+← Regresar a Página Principal
+</a>
+
+</section>
+
+<div class="container">
+
+<div class="question-box">
+
+<h2>
+Pregunta Rectora
+</h2>
+
+<p>
+¿Cómo saber lo que son y lo que hacen las personas?
+</p>
+
+</div>
+
+<div class="section">
+
+<div class="section-title">
+
+<div class="line"></div>
+
+<h3>Formatos Descargables</h3>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h4>
+Control y Expedientes
+</h4>
+
+<ul>
+
+<li>
+<a href="auditoria/4.7 Expediente digital del empleado plantilla con campos obligatorios.pdf" target="_blank" class="doc-link">
+Expediente digital del empleado
+</a>
+</li>
+
+
+
+</ul>
+
+
+
+</div>
+
+<div class="card">
+
+<h4>
+Indicadores y KPIs
+</h4>
+
+<ul>
+
+<li>
+<a href="auditoria/4.7 FORMATO DE INDICADORES CLAVE DE RECURSOS HUMANOS (KPIs).pdf" target="_blank" class="doc-link">
+KPIs de Recursos Humanos
+</a>
+</li>
+
+
+
+
+</ul>
+
+
+
+</div>
+
+<div class="card">
+
+<h4>
+Dashboard y Auditoría
+</h4>
+
+<ul>
+
+<li>
+<a href="auditoria/4.7 DASHBOARD MODELO DE RECURSOS HUMANOS CIAO PECCATO — SISTEMA INTEGRAL DE RECURSOS HUMANOS .pdf" target="_blank" class="doc-link">
+Dashboard modelo de RH
+</a>
+</li>
+
+
+<li>
+<a href="auditoria/4.7 FORMATO DE AUDITORÍA DE EXPEDIENTES CIAO PECCATO — SISTEMA INTEGRAL DE RECURSOS HUMANOS .pdf" target="_blank" class="doc-link">
+Informe de auditoría
+</a>
+</li>
+
+</ul>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-title">
+
+<div class="line"></div>
+
+<h3>Programas y Políticas</h3>
+
+</div>
+
+<div class="policy-box">
+
+<ul>
+
+<li>
+Sistema de Información de Recursos Humanos (SIRH) con diseño conceptual del flujo de datos organizacionales.
+<center><a href="auditoria/SIRH .pdf" class="download-btn">
+Ver Documento
+</a></center>
+</li>
+
+<li>
+Política de Protección de Datos Personales conforme a la LFPDPPP y manejo seguro de información laboral.
+<center><a href="auditoria/Politica de Datos perdonales.pdf" class="download-btn">
+Ver Documento
+</a></center>
+</li>
+
+<li>
+Programa de Auditoría de Recursos Humanos con calendario, alcance y responsables definidos.
+<center><a href="auditoria/Auditoría de RH .pdf" class="download-btn">
+Ver Documento
+</a></center>
+</li>
+
+<li>
+Informe modelo de Auditoría de RH con hallazgos estratégicos y plan de acción trimestral.
+<center><a href="auditoria/Informe de Auditoría RH .pdf" class="download-btn">
+Ver Documento
+</a></center>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h2>
+Ciao Peccato
+</h2>
+
+<p>
+Sistema Integral de Recursos Humanos © 2026
+</p>
+
+<p>
+Subsistema VI — Auditoría / Monitoreo de Personas
+</p>
+
+</footer>
+
+</body>
+</html>

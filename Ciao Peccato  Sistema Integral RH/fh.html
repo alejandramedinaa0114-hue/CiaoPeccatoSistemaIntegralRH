@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ciao Peccato | Sistema Integral RH</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0d0d0d; /* Fondo oscuro limpio y elegante */
+    color:#eadac0; /* Texto color crema suave, muy elegante y descansa la vista */
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    height:85px;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    z-index:1000;
+
+    padding:0 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(13, 13, 13, 0.85); /* Fondo oscuro con transparencia minimalista */
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(234, 218, 192, 0.1);
+}
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:130px;
+    height:auto;
+    object-fit:contain;
+    display:block;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#eadac0;
+    font-size:14px;
+    transition:.3s;
+    letter-spacing:1px;
+}
+
+nav ul li a:hover{
+    color:#c32105; /* Destello rojo artesanal al pasar el cursor */
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    padding-top:140px;
+    padding-bottom:60px;
+
+    background:
+    linear-gradient(rgba(13, 13, 13, 0.8), rgba(13, 13, 13, 0.85)), /* Capa oscura para que resalte el texto */
+    url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1470&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding-left:8%;
+    padding-right:8%;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero-content h1{
+    font-size:95px;
+    line-height:1;
+    margin-bottom:30px;
+    color: white;
+}
+
+.hero-content span{
+    color:#c32105; /* El rojo italiano solo como acento premium */
+}
+
+.hero-content p{
+    color:#d0d0d0;
+    line-height:2;
+    font-size:19px;
+    margin-bottom:40px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:18px 45px;
+    background:#eadac0; /* Botón color crema elegante */
+    color:#0d0d0d;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.hero-btn:hover{
+    background:#c32105; 
+    color: white;
+    transform:translateY(-5px);
+}
+
+/* GENERAL */
+
+section{
+    padding:120px 8%;
+}
+
+.section-title{
+    margin-bottom:80px;
+}
+
+.section-title h2{
+    font-size:60px;
+    margin-bottom:20px;
+    color: white;
+}
+
+.section-title p{
+    color:#ae7a47; /* Arcilla sutil para subtítulos */
+    max-width:700px;
+    line-height:2;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:35px;
+    height:650px;
+    object-fit:cover;
+}
+
+.about-text h3{
+    font-size:45px;
+    margin-bottom:25px;
+    color: white;
+}
+
+.about-text p{
+    color:#d0d0d0;
+    line-height:2;
+    margin-bottom:25px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-top:40px;
+}
+
+.info-card{
+    background:#161616; /* Tarjetas oscuras e integradas */
+    padding:25px;
+    border-radius:25px;
+    border:1px solid rgba(234, 218, 192, 0.08); /* Borde crema hiper sutil */
+}
+
+.info-card h4{
+    color:#c32105; /* Títulos de tarjetas en rojo */
+    margin-bottom:10px;
+}
+
+/* SUBSYSTEMS */
+
+.subsystems{
+    background:#111111; /* Contraste de fondo muy limpio */
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:#171717;
+    padding:45px;
+    border-radius:35px;
+    transition:.5s;
+    border:1px solid rgba(234, 218, 192, 0.05);
+    cursor:pointer;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(195, 33, 5, 0.04); /* Resplandor rojo muy leve de fondo */
+    border-radius:50%;
+    top:-120px;
+    right:-120px;
+    transition:.5s;
+}
+
+.card:hover::before{
+    transform:scale(1.3);
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.02);
+    border:1px solid #c32105; /* Iluminación en rojo al pasar el cursor */
+    box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+.card h3{
+    font-size:30px;
+    margin-bottom:20px;
+    position:relative;
+    z-index:2;
+    color: white;
+}
+
+.card p{
+    color:#cbd5e1;
+    line-height:2;
+    margin-bottom:25px;
+    position:relative;
+    z-index:2;
+}
+
+.card span{
+    color:#eadac0;
+    font-weight:600;
+    position:relative;
+    z-index:2;
+    transition: .3s;
+}
+
+.card:hover span{
+    color: #c32105;
+}
+
+/* DOWNLOAD PAGE */
+
+.documents{
+    background:#0d0d0d;
+}
+
+.docs-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.doc-card{
+    background:#161616;
+    border-radius:30px;
+    padding:35px;
+    border:1px solid rgba(234, 218, 192, 0.05);
+    transition:.4s;
+}
+
+.doc-card:hover{
+    transform:translateY(-10px);
+    border: 1px solid rgba(234, 218, 192, 0.2);
+}
+
+.doc-card h3{
+    color:#eadac0;
+    margin-bottom:25px;
+}
+
+.doc-card a{
+    display:block;
+    text-decoration:none;
+    color:#b3b3b3;
+    margin-bottom:18px;
+    transition:.3s;
+}
+
+.doc-card a:hover{
+    color:#c32105; /* Enlaces cambian a rojo sutil */
+    transform:translateX(5px);
+}
+
+/* CONTEXTO */
+
+.context{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.context img{
+    width:100%;
+    border-radius:35px;
+    height:600px;
+    object-fit:cover;
+}
+
+.context-text h2{
+    font-size:55px;
+    margin-bottom:30px;
+    color: white;
+}
+
+.context-text ul{
+    color:#d0d0d0;
+    line-height:2.3;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    padding:80px 8%;
+    text-align:center;
+    border-top: 1px solid rgba(234, 218, 192, 0.05);
+}
+
+footer img{
+    width:180px;
+    margin-bottom:25px;
+}
+
+footer p{
+    color:#666;
+    line-height:2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.hero{
+    padding-top:120px;
+}
+
+.hero-content h1{
+    font-size:55px;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+.context{
+    grid-template-columns:1fr;
+}
+
+nav ul{
+    display:none;
+}
+
+.section-title h2{
+    font-size:42px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<img src="images-removebg-preview (4).png">
+</div>
+
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#empresa">Empresa</a></li>
+<li><a href="#subsistemas">Subsistemas</a></li>
+<li><a href="#documentos">Documentos</a></li>
+<li><a href="#contexto">Contexto</a></li>
+</ul>
+
+</nav>
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h1>
+Sistema Integral <span>De Recursos Humanos</span>
+</h1>
+
+<p>
+Plataforma empresarial diseñada para la administración estratégica del talento humano de Ciao Peccato, basada en el modelo de los seis subsistemas de Chiavenato.
+</p>
+
+<a href="#subsistemas" class="hero-btn">
+Explorar Subsistemas
+</a>
+
+</div>
+
+</section>
+
+<section id="empresa">
+
+<div class="about">
+
+<img src="16fcb03f-9388-4baf-bcd1-60fc220cd55d.jpg">
+
+<div class="about-text">
+
+<h3>
+Una experiencia organizacional premium.
+</h3>
+
+<p>
+Ciao Peccato es un restaurante italiano emergente en la ciudad de Nogales, Sonora, reconocido principalmente como una pizzería de estilo auténtico napolitano. Está dirigido a personas de todas las edades que disfrutan de la gastronomía italiana tradicional y buscan alimentos elaborados con ingredientes de alta calidad.
+
+Su propuesta culinaria se distingue por el uso de técnicas artesanales, masas de fermentación lenta y procesos que respetan la preparación clásica italiana, logrando platillos ligeros, digestibles y con un sabor profundamente auténtico.
+
+El enfoque principal de la empresa es ofrecer productos de la máxima calidad posible y un servicio cercano, cálido y memorable. Ciao Peccato busca que cada visita represente una experiencia culinaria única.</p>
+
+<p>
+La empresa integra un Sistema Integral de Recursos Humanos basado en Chiavenato, permitiendo optimizar la gestión del talento humano en un entorno competitivo fronterizo.
+</p>
+
+<div class="info-grid">
+
+<div class="info-card">
+<h4>Misión</h4>
+<p>Brindar a nuestros comensales una experiencia auténtica de la gastronomía italiana mediante pizzas napolitanas, pastas y platillos elaborados con técnicas artesanales, ingredientes de calidad premium y un servicio cálido y familiar.</p>
+</div>
+
+<div class="info-card">
+<h4>Visión</h4>
+<p>Consolidarnos como el restaurante italiano de referencia en la frontera norte, reconocido por nuestra calidad artesanal, excelencia en servicio y fidelidad a la tradición napolitana.
+</p>
+</div>
+
+<div class="info-card">
+<h4>Valores</h4>
+<p>Autenticidad
+Calidad
+Pasión
+Servicio Humano
+Trabajo en Equipo
+Honestidad</p>
+</div>
+
+<div class="info-card">
+
+<h4>Organigrama</h4>
+
+<img 
+id="organigramaImg"
+
+src="cfcfede2-f8e7-4231-a833-2147ce1726b1.jpg"
+
+style="
+width:100%;
+height:120px;
+object-fit:contain;
+background:#0d0d0d;
+padding:15px;
+border-radius:15px;
+margin-top:10px;
+cursor:pointer;
+transition:.3s;
+"
+
+onclick="openModal()"
+>
+
+</div>
+
+<div id="imageModal" class="modal">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<img class="modal-content" id="modalImage">
+
+</div>
+
+<style>
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:5000;
+    padding-top:80px;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+    background:rgba(13, 13, 13, 0.96);
+    backdrop-filter:blur(8px);
+}
+
+.modal-content{
+    margin:auto;
+    display:block;
+    width:80%;
+    max-width:900px;
+    border-radius:25px;
+    animation:zoom .3s ease;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.close{
+    position:absolute;
+    top:30px;
+    right:45px;
+    color:white;
+    font-size:50px;
+    font-weight:300;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.close:hover{
+    color:#c32105;
+    transform:rotate(90deg);
+}
+
+#organigramaImg:hover{
+    transform:scale(1.03);
+}
+
+</style>
+
+<script>
+
+function openModal(){
+
+document.getElementById("imageModal").style.display = "block";
+
+document.getElementById("modalImage").src =
+document.getElementById("organigramaImg").src;
+
+}
+
+function closeModal(){
+
+document.getElementById("imageModal").style.display = "none";
+
+}
+
+</script>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="subsystems" id="subsistemas">
+
+<div class="section-title">
+
+<h2>
+Los 6 Subsistemas
+</h2>
+
+<p>
+Cada subsistema contiene programas, políticas y formatos descargables solicitados en el proyecto integrador.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card" onclick="location.href='integracion.html'">
+
+<h3>I. Integración</h3>
+
+<p>
+Reclutamiento, selección, contratación e inducción del personal.
+</p>
+
+<span>Ver documentos →</span>
+
+</div>
+
+<div class="card" onclick="location.href='organizacion.html'">
+
+<h3>II. Organización</h3>
+
+<p>
+Perfiles de puesto, KPIs y evaluación del desempeño.
+</p>
+
+<span>Ver documentos →</span>
+
+</div>
+
+<div class="card" onclick="location.href='compensacion.html'">
+
+<h3>III. Compensación</h3>
+
+<p>
+Nómina, prestaciones e incentivos laborales.
+</p>
+
+<span>Ver documentos →</span>
+
+</div>
+
+<div class="card" onclick="location.href='desarrollo.html'">
+
+<h3>IV. Desarrollo</h3>
+
+<p>
+Capacitación, mentorías y desarrollo profesional.
+</p>
+
+<span>Ver documentos →</span>
+
+</div>
+
+<div class="card" onclick="location.href='retencion.html'">
+
+<h3>V. Retención</h3>
+
+<p>
+Clima laboral, NOM-035 y bienestar organizacional.
+</p>
+
+<span>Ver documentos →</span>
+
+</div>
+
+<div class="card" onclick="location.href='auditoria.html'">
+
+<h3>VI. Auditoría</h3>
+
+<p>
+KPIs, expedientes y auditorías organizacionales.
+</p>
+
+<span>Ver documentos →</span>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="documents" id="documentos">
+
+<div class="section-title">
+
+<h2>
+Biblioteca de Documentos
+</h2>
+
+<p>
+Todos los formatos y documentos solicitados en el proyecto integrador.
+</p>
+
+</div>
+
+<div class="docs-grid">
+
+<div class="doc-card">
+
+<h3>Integración</h3>
+
+<a href="#">Solicitud de empleo</a>
+<a href="#">Requisición de personal</a>
+<a href="#">Guía de entrevista</a>
+<a href="#">Carta oferta</a>
+<a href="#">Checklist contratación</a>
+<a href="#">Programa onboarding</a>
+
+</div>
+
+<div class="doc-card">
+
+<h3>Organización</h3>
+
+<a href="#">Perfiles de puesto</a>
+<a href="#">KPIs</a>
+<a href="#">Evaluación desempeño</a>
+<a href="#">Manual organizacional</a>
+<a href="#">Retroalimentación</a>
+<a href="#">Reglamento interior</a>
+
+</div>
+
+<div class="doc-card">
+
+<h3>Compensación</h3>
+
+<a href="#">Tabulador salarial</a>
+<a href="#">Nómina</a>
+<a href="#">Prestaciones</a>
+<a href="#">Cálculo aguinaldo</a>
+<a href="#">Bonos</a>
+<a href="#">Benchmarking salarial</a>
+
+</div>
+
+<div class="doc-card">
+
+<h3>Desarrollo</h3>
+
+<a href="#">Formato DNC</a>
+<a href="#">Plan capacitación</a>
+<a href="#">Formato DC-3</a>
+<a href="#">Evaluación capacitación</a>
+<a href="#">Plan de carrera</a>
+<a href="#">Mentorías</a>
+
+</div>
+
+<div class="doc-card">
+
+<h3>Retención</h3>
+
+<a href="#">Clima organizacional</a>
+<a href="#">Entrevista salida</a>
+<a href="#">Reporte incidentes</a>
+<a href="#">NOM-035</a>
+<a href="#">Plan retención</a>
+<a href="#">Seguridad laboral</a>
+
+</div>
+
+<div class="doc-card">
+
+<h3>Auditoría</h3>
+
+<a href="#">Dashboard RH</a>
+<a href="#">KPIs RH</a>
+<a href="#">Expedientes digitales</a>
+<a href="#">Auditoría documental</a>
+<a href="#">Sistema RH</a>
+<a href="#">Reporte auditoría</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contexto">
+
+<div class="context">
+
+<img src="cffe4611-746f-4c89-b9b5-e04d2e086148.jpg">
+
+<div class="context-text">
+
+<!-- Tu encabezado se mantiene igual -->
+<h2>Contexto Fronterizo</h2>
+
+<ul class="lista-interactiva">
+  <li>
+    <a href="tu-pagina-salario.html">
+      Aplicación de salario mínimo ZLFN.
+    </a>
+  </li>
+  <li>
+    <a href="tu-pagina-procesos.html">
+      Procesos bilingües español-inglés.
+    </a>
+  </li>
+  <li>
+    <a href="tu-pagina-rotacion.html">
+      Alta rotación laboral fronteriza.
+    </a>
+  </li>
+  <li>
+    <a href="tu-pagina-nom035.html">
+      Cumplimiento NOM-035 y LFT.
+    </a>
+  </li>
+  <li>
+    <a href="tu-pagina-benchmarking.html">
+      Benchmarking salarial regional.
+    </a>
+  </li>
+  <li>
+    <a href="tu-pagina-capacitacion.html">
+      Capacitación en atención premium.
+    </a>
+  </li>
+</ul>
+
+<style>
+  /* Quitamos los puntos por defecto de la lista y damos espacio */
+  .lista-interactiva {
+    list-style: none;
+    padding: 0;
+  }
+
+  .lista-interactiva li {
+    margin-bottom: 12px;
+  }
+
+  /* Estilos para los enlaces (hacerlos interactivos) */
+  .lista-interactiva a {
+    display: inline-block; /* Permite que el movimiento funcione bien */
+    text-decoration: none;  /* Quita el subrayado azul por defecto */
+    color: #fdfdfd;            /* Cambia el color del texto al que prefieras */
+    font-size: 20px;
+    
+    /* El truco de la magia: hace que el movimiento sea suave y no brusco */
+    transition: transform 0.3s ease, color 0.3s ease; 
+  }
+
+  /* EFECTO AL PASAR EL CURSOR (Hover) */
+  .lista-interactiva a:hover {
+    color: #c32105;                         /* Cambia el color del texto al pasar el cursor */
+    transform: translateX(10px) scale(1.02); /* Se mueve 10 píxeles a la derecha y crece un 2% */
+    cursor: pointer;                        /* Asegura que aparezca la manita del cursor */
+  }
+</style>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<img src="images-removebg-preview (4).png">
+
+<p>
+Sistema Integral de Recursos Humanos © 2026
+</p>
+
+<p>
+Proyecto basado en el modelo de Gestión del Talento Humano de Chiavenato.
+</p>
+
+</footer>
+
+</body>
+</html>
